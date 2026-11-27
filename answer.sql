@@ -23,18 +23,10 @@ FROM customers
 GROUP BY customerName, country;
 
 
--- Question 3: Total price of products ordered
+-- Question 3: Total quantity and total price for each product
 SELECT
     productCode,
-    quantityOrdered,
+    SUM(quantityOrdered) AS total_quantity,
     SUM(quantityOrdered * priceEach) AS total_price
 FROM orderdetails
-GROUP BY productCode, quantityOrdered;
-
-
--- Question 4: Highest payment amount for each check number
-SELECT
-    checkNumber,
-    MAX(amount) AS highest_amount
-FROM payments
-GROUP BY checkNumber;
+GROUP BY productCode;
