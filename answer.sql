@@ -1,5 +1,4 @@
-
--- Week 4 Database Assignment
+# Week 4 Database Assignment
 -- Advanced SQL Queries and Aggregations
 
 USE sales;
@@ -30,3 +29,11 @@ SELECT
     SUM(quantityOrdered * priceEach) AS total_price
 FROM orderdetails
 GROUP BY productCode;
+
+
+-- Question 4: Highest payment amount for each check number
+SELECT
+    checkNumber,
+    MAX(amount) AS highest_amount
+FROM payments
+GROUP BY checkNumber;
